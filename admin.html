@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Ajay's Art</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    /* Admin-specific overrides */
+    body { background: var(--bg); }
+    .admin-topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: .75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .admin-topbar .nav-logo { font-size: 1.1rem; }
+    .admin-topbar small { color: var(--muted); font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+<!-- Admin top bar -->
+<div class="admin-topbar">
+  <a href="index.html" class="nav-logo">Ajay's <span style="color:var(--accent)">Art</span> <small style="font-weight:400;font-size:.8rem;color:var(--muted)">Admin</small></a>
+  <div style="display:flex;gap:.75rem;align-items:center">
+    <small id="supabase-status-chip"></small>
+    <a href="index.html" class="btn btn--ghost btn--sm">← Public Site</a>
+  </div>
+</div>
+
+<div class="admin-layout">
+  <!-- Sidebar (desktop) -->
+  <nav class="admin-sidebar">
+    <button class="admin-nav-item" data-tab="dashboard">📊 Dashboard</button>
+    <button class="admin-nav-item" data-tab="forms">📥 Forms</button>
+    <button class="admin-nav-item" data-tab="students">👥 Students</button>
+    <button class="admin-nav-item" data-tab="invoices">🧾 Invoices</button>
+    <button class="admin-nav-item" data-tab="payments">💳 Payments</button>
+    <button class="admin-nav-item" data-tab="products">🖼 Products</button>
+    <button class="admin-nav-item" data-tab="settings">⚙️ Settings</button>
+  </nav>
+
+  <!-- Main content -->
+  <main class="admin-main">
+    <!-- Mobile nav -->
+    <div class="admin-sidebar-mobile">
+      <button class="admin-nav-item" data-tab="dashboard">Dashboard</button>
+      <button class="admin-nav-item" data-tab="forms">Forms</button>
+      <button class="admin-nav-item" data-tab="students">Students</button>
+      <button class="admin-nav-item" data-tab="invoices">Invoices</button>
+      <button class="admin-nav-item" data-tab="payments">Payments</button>
+      <button class="admin-nav-item" data-tab="products">Products</button>
+      <button class="admin-nav-item" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- ── DASHBOARD ──────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="dashboard">
+      <div class="admin-toolbar" style="margin-bottom:1.5rem">
+        <h2>Dashboard</h2>
+      </div>
+      <div class="grid grid--4" id="dashboard-stats" style="margin-bottom:2rem">
+        <!-- Populated by JS -->
+      </div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h3 style="margin-bottom:.75rem">Recent Submissions</h3>
+          <div id="dash-recent-forms">Loading…</div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:.75rem">Quick Actions</h3>
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <button class="btn btn--ghost" onclick="document.querySelector('[data-tab=forms]').click()">📥 View Form Submissions</button>
+            <button class="btn btn--ghost" onclick="document.querySelector('[data-tab=students]').click()">👥 Manage Students</button>
+            <button class="btn btn--ghost" onclick="document.querySelector('[data-tab=invoices]').click()">🧾 View Invoices</button>
+            <a href="register.html" class="btn btn--ghost" target="_blank">+ Registration Form</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FORMS ──────────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="forms">
+      <div class="admin-toolbar">
+        <h2>Form Submissions</h2>
+        <button class="btn btn--ghost btn--sm" onclick="loadFormsPublic()">↻ Refresh</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="forms-table-body">
+            <tr><td colspan="8" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── STUDENTS ───────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="students">
+      <div class="admin-toolbar">
+        <h2>Students</h2>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <input type="search" id="student-search" placeholder="Search by name, email, phone…" style="padding:.5rem .85rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:.875rem;min-width:220px" />
+          <button class="btn btn--accent btn--sm" id="add-student-btn">+ Add Student</button>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Type</th>
+              <th>Class</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-table-body">
+            <tr><td colspan="7" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── INVOICES ───────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="invoices">
+      <div class="admin-toolbar">
+        <h2>Invoices</h2>
+        <button class="btn btn--accent btn--sm" id="add-invoice-btn">+ New Invoice</button>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Customer</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="invoices-table-body">
+            <tr><td colspan="7" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── PAYMENTS ───────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="payments">
+      <div class="admin-toolbar">
+        <h2>Payment History</h2>
+        <p class="muted" style="font-size:.85rem">Payments are recorded from the Invoices tab. Select an invoice and click "Payment".</p>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Invoice</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Reference</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="payments-table-body">
+            <tr><td colspan="6" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTS ───────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="products">
+      <div class="admin-toolbar">
+        <h2>Products</h2>
+        <div>
+          <button class="btn btn--accent btn--sm" id="add-product-btn">+ Add Product</button>
+          <p class="muted" style="font-size:.8rem;margin-top:.35rem">If empty, the shop uses built-in product data.</p>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="products-table-body">
+            <tr><td colspan="5" class="muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ───────────────────────────────────────────── -->
+    <div class="admin-panel" data-panel="settings">
+      <div class="admin-toolbar">
+        <h2>Settings &amp; Diagnostics</h2>
+      </div>
+      <div id="settings-panel">Loading…</div>
+    </div>
+
+  </main>
+</div>
+
+<script type="module">
+  import { initAdmin } from './assets/js/admin.js';
+  import { isSupabaseConfigured } from './assets/js/supabase-client.js';
+
+  // Show Supabase status chip in topbar
+  const chip = document.getElementById('supabase-status-chip');
+  if (chip) {
+    if (isSupabaseConfigured()) {
+      chip.innerHTML = '<span style="color:var(--success)">● Supabase connected</span>';
+    } else {
+      chip.innerHTML = '<span style="color:var(--warning)">● Demo mode (localStorage)</span>';
+    }
+  }
+
+  // Expose loadForms for refresh button
+  let adminModule;
+
+  await initAdmin();
+
+  // Dashboard stats
+  async function loadDashboard() {
+    const { safeSelect, isSupabaseConfigured: isSC } = await import('./assets/js/supabase-client.js');
+    const lsGet = (key) => JSON.parse(localStorage.getItem(key) || '[]');
+
+    async function count(table, lsKey) {
+      if (isSC()) {
+        const { data } = await safeSelect(table, {});
+        return data?.length || 0;
+      }
+      return lsGet(lsKey).length;
+    }
+
+    const [forms, students, invoices, payments] = await Promise.all([
+      count('form_submissions', 'ajays_form_submissions'),
+      count('students', 'ajays_students'),
+      count('invoices', 'ajays_invoices'),
+      count('payments', 'ajays_payments'),
+    ]);
+
+    document.getElementById('dashboard-stats').innerHTML = [
+      { label: 'Form Submissions', value: forms, icon: '📥' },
+      { label: 'Students', value: students, icon: '👥' },
+      { label: 'Invoices', value: invoices, icon: '🧾' },
+      { label: 'Payments', value: payments, icon: '💳' },
+    ].map(s => `
+      <div class="card" style="text-align:center">
+        <div style="font-size:2rem;margin-bottom:.5rem">${s.icon}</div>
+        <div style="font-size:2rem;font-weight:700;color:var(--accent)">${s.value}</div>
+        <div style="font-size:.85rem;color:var(--muted)">${s.label}</div>
+      </div>
+    `).join('');
+
+    // Recent forms in dashboard
+    const recentEl = document.getElementById('dash-recent-forms');
+    if (isSC()) {
+      const { data } = await safeSelect('form_submissions', { order: { column: 'created_at', ascending: false }, limit: 5 });
+      if (data && data.length > 0) {
+        recentEl.innerHTML = data.map(f => `<p style="font-size:.85rem;padding:.4rem 0;border-bottom:1px solid var(--border)">${new Date(f.created_at).toLocaleDateString()} — <strong>${f.name || [f.first_name, f.last_name].join(' ')}</strong> (${f.submission_type})</p>`).join('');
+      } else {
+        recentEl.textContent = 'No submissions yet.';
+      }
+    } else {
+      const recent = lsGet('ajays_form_submissions').slice(0, 5);
+      if (recent.length > 0) {
+        recentEl.innerHTML = recent.map(f => `<p style="font-size:.85rem;padding:.4rem 0;border-bottom:1px solid var(--border)">${new Date(f.created_at).toLocaleDateString()} — <strong>${f.name || [f.first_name, f.last_name].join(' ')}</strong> (${f.submission_type})</p>`).join('');
+      } else {
+        recentEl.textContent = 'No submissions yet.';
+      }
+    }
+  }
+
+  // Expose for refresh button
+  window.loadFormsPublic = () => {
+    import('./assets/js/admin.js').then(m => {
+      // Re-trigger by clicking the forms tab
+      document.querySelector('[data-tab=forms]').click();
+    });
+  };
+
+  // Load dashboard on first load
+  document.querySelector('[data-tab=dashboard]')?.addEventListener('click', loadDashboard);
+  loadDashboard();
+</script>
+</body>
+</html>

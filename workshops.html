@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshops — Ajay's Art</title>
+  <meta name="description" content="One-day and half-day art workshops. Portrait, botanical, landscape and more." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Ajay's <span>Art</span></a>
+    <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="workshops.html" class="active">Workshops</a></li>
+      <li><a href="retreats.html">Retreats</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="portal.html">Portal</a></li>
+      <li><a href="admin.html">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-header">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Home</a> → Workshops</p>
+    <h1>Workshops</h1>
+    <p>Focused, fun, one-day intensives. No experience required for most workshops.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="info-strip">
+      <p>🎨 All materials included &nbsp;|&nbsp; 👥 Small groups (max 10) &nbsp;|&nbsp; 🍵 Morning tea provided &nbsp;|&nbsp; 📍 Brisbane studio</p>
+    </div>
+
+    <div class="grid grid--3" id="workshops-grid"></div>
+  </div>
+</section>
+
+<!-- Why a workshop -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__header">
+      <h2>Why a Workshop?</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="card">
+        <div class="card__icon">⚡</div>
+        <h3 class="card__title">Deep Focus</h3>
+        <p>A full or half day means you can really get into the work — not just touch the surface.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">🎁</div>
+        <h3 class="card__title">Great Gift</h3>
+        <p>Give someone an experience they will remember. Gift vouchers available on request.</p>
+      </div>
+      <div class="card">
+        <div class="card__icon">🤝</div>
+        <h3 class="card__title">Meet Other Artists</h3>
+        <p>Small groups mean you will connect with other creative people who share your interests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Enquiry form -->
+<section class="section" id="enquire">
+  <div class="container">
+    <div class="form-section">
+      <h2 style="margin-bottom:.5rem">Enquire About a Workshop</h2>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Tell us which workshop you are interested in and we will send you details and a booking link.</p>
+
+      <form id="workshop-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="first_name">First Name *</label>
+            <input type="text" id="first_name" name="first_name" required />
+          </div>
+          <div class="field">
+            <label for="last_name">Last Name *</label>
+            <input type="text" id="last_name" name="last_name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" />
+          </div>
+          <div class="field field--full">
+            <label for="subject">Workshop Interest</label>
+            <select id="subject" name="subject">
+              <option value="">— Select a workshop —</option>
+              <option>Portrait in Watercolour</option>
+              <option>Botanical Illustration</option>
+              <option>Landscape in Acrylics</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Any questions or special requirements..."></textarea>
+          </div>
+        </div>
+        <div class="form-cta">
+          <button type="submit" class="btn btn--accent">Send Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><h4>Ajay's Art</h4><p>Creative classes, workshops, retreats, and original artwork.</p></div>
+      <div class="footer-col"><h4>Quick Links</h4><a href="classes.html">Classes</a><a href="workshops.html">Workshops</a><a href="retreats.html">Retreats</a><a href="shop.html">Shop</a></div>
+      <div class="footer-col"><h4>Contact</h4><p>📧 hello@ajaysart.com.au</p><p>📞 (07) 0000 0000</p></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Ajay's Art. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script type="module">
+  import { WORKSHOPS } from './assets/js/data.js';
+  import { wireForm } from './assets/js/forms.js';
+  document.getElementById('nav-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
+
+  document.getElementById('workshops-grid').innerHTML = WORKSHOPS.map(w => `
+    <div class="event-card card">
+      <div class="event-card__date">📅 ${w.date}</div>
+      <h3>${w.title}</h3>
+      <p style="color:var(--muted);flex:1;font-size:.9rem">${w.description}</p>
+      <p style="font-size:.875rem;color:var(--muted);margin-top:.5rem">🕐 ${w.time} &nbsp;|&nbsp; 👥 Max ${w.spots}</p>
+      <div class="event-card__footer">
+        <span class="card__price">$${w.price}</span>
+        <a href="#enquire" class="btn btn--accent btn--sm">Enquire</a>
+      </div>
+    </div>
+  `).join('');
+
+  wireForm(document.getElementById('workshop-form'), {
+    type: 'workshop_enquiry',
+    page: 'workshops',
+    successMessage: 'Thank you for your enquiry! We will send you booking details shortly.',
+  });
+</script>
+</body>
+</html>
