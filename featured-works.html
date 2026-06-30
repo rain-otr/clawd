@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Featured Works — Rain</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html" class="active">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+  <section class="section--tight">
+    <div class="container">
+      <span class="eyebrow">Hero Pieces</span>
+      <h1 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1rem;">Featured Works</h1>
+      <p style="max-width:640px;">The pieces we'd point you to first — each with a story snippet from the archive.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid grid--3" id="featured-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
+  </div>
+</div></footer>
+<script type="module">
+  import { renderFeatured } from './assets/js/gallery.js';
+  renderFeatured('featured-grid', 6);
+</script>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Ajay's Art - Form Handler
+// Rain - Form Handler
 // All public-facing forms use submitFormSubmission().
 // Falls back to localStorage if Supabase is not configured.
 

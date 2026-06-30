@@ -1,132 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — Ajay's Art</title>
-  <meta name="description" content="Get in touch with Ajay's Art. Ask about classes, workshops, commissions, or anything else." />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact &amp; Commissions — Rain</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Ajay's <span>Art</span></a>
-    <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="classes.html">Classes</a></li>
-      <li><a href="workshops.html">Workshops</a></li>
-      <li><a href="retreats.html">Retreats</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
-      <li><a href="portal.html">Portal</a></li>
-      <li><a href="admin.html">Admin</a></li>
-    </ul>
-  </div>
-</nav>
 
-<section class="page-header">
-  <div class="container">
-    <p class="breadcrumb"><a href="index.html">Home</a> → Contact</p>
-    <h1>Contact Us</h1>
-    <p>We would love to hear from you. Send a message or reach out directly.</p>
-  </div>
-</section>
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
 
-<section class="section">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start">
-      <!-- Contact info -->
-      <div>
-        <h2 style="margin-bottom:1.25rem">Get in Touch</h2>
-        <div style="display:flex;flex-direction:column;gap:1rem">
-          <div class="card">
-            <p>📧 <strong>Email</strong></p>
-            <p><a href="mailto:hello@ajaysart.com.au">hello@ajaysart.com.au</a></p>
+<main>
+  <section class="section">
+    <div class="container" style="max-width:620px;">
+      <span class="eyebrow">Contact &amp; Commissions</span>
+      <h1 style="margin-bottom:1rem;">For serious buyers, galleries, and collaborations.</h1>
+      <p style="margin-bottom:2.5rem;">Use this form for Private Release enquiries, custom commissions, gallery partnerships, or anything that doesn't fit a checkout button.</p>
+      <form class="form form--wide" id="contact-form" data-submit-type="commission" data-source-page="contact">
+        <div class="form-row">
+          <div>
+            <label for="first_name">First name</label>
+            <input id="first_name" name="first_name" required />
           </div>
-          <div class="card">
-            <p>📞 <strong>Phone</strong></p>
-            <p><a href="tel:0700000000">(07) 0000 0000</a></p>
-            <p style="font-size:.85rem;color:var(--muted)">Tue–Sat, 9am – 5pm AEST</p>
-          </div>
-          <div class="card">
-            <p>📍 <strong>Studio Location</strong></p>
-            <p>123 Studio Street<br/>Brisbane, QLD 4000<br/>Australia</p>
-          </div>
-          <div class="card">
-            <p><strong>Follow Along</strong></p>
-            <p><a href="#">Instagram</a> &nbsp;|&nbsp; <a href="#">Facebook</a></p>
+          <div>
+            <label for="last_name">Last name</label>
+            <input id="last_name" name="last_name" />
           </div>
         </div>
-      </div>
-
-      <!-- Contact form -->
-      <div>
-        <h2 style="margin-bottom:1.25rem">Send a Message</h2>
-        <form id="contact-form" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="first_name">First Name *</label>
-              <input type="text" id="first_name" name="first_name" required />
-            </div>
-            <div class="field">
-              <label for="last_name">Last Name</label>
-              <input type="text" id="last_name" name="last_name" />
-            </div>
-            <div class="field">
-              <label for="email">Email *</label>
-              <input type="email" id="email" name="email" required />
-            </div>
-            <div class="field">
-              <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" />
-            </div>
-            <div class="field field--full">
-              <label for="subject">Subject</label>
-              <select id="subject" name="subject">
-                <option value="">— Select —</option>
-                <option>Classes &amp; Registration</option>
-                <option>Workshop Enquiry</option>
-                <option>Retreat Enquiry</option>
-                <option>Artwork / Commission</option>
-                <option>Shop / Order</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="field field--full">
-              <label for="message">Message *</label>
-              <textarea id="message" name="message" required placeholder="How can we help you?"></textarea>
-            </div>
+        <div class="form-row">
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required />
           </div>
-          <div class="form-cta">
-            <button type="submit" class="btn btn--accent">Send Message</button>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" />
           </div>
-        </form>
-      </div>
+        </div>
+        <div>
+          <label for="subject">Enquiry type</label>
+          <select id="subject" name="subject">
+            <option value="Private Release enquiry">Private Release enquiry</option>
+            <option value="Custom commission">Custom commission</option>
+            <option value="Gallery / collaboration">Gallery / collaboration</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about the space, the piece, or the idea." required></textarea>
+        </div>
+        <button class="btn btn--accent" type="submit">Send Enquiry</button>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col"><h4>Ajay's Art</h4><p>Creative classes, workshops, retreats, and original artwork.</p></div>
-      <div class="footer-col"><h4>Quick Links</h4><a href="classes.html">Classes</a><a href="workshops.html">Workshops</a><a href="retreats.html">Retreats</a><a href="shop.html">Shop</a></div>
-      <div class="footer-col"><h4>Contact</h4><p>📧 hello@ajaysart.com.au</p><p>📞 (07) 0000 0000</p><p>📍 Brisbane, QLD</p></div>
-    </div>
-    <div class="footer-bottom"><p>&copy; 2025 Ajay's Art. All rights reserved.</p></div>
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
   </div>
-</footer>
-
+</div></footer>
 <script type="module">
   import { wireForm } from './assets/js/forms.js';
-  document.getElementById('nav-toggle').addEventListener('click', () => document.getElementById('nav-links').classList.toggle('open'));
-  wireForm(document.getElementById('contact-form'), {
-    type: 'contact',
-    page: 'contact',
-    successMessage: 'Thank you for your message! We will reply within 1–2 business days.',
-  });
+  wireForm(document.getElementById('contact-form'), { successMessage: "Received. We'll be in touch soon." });
 </script>
+<script type="module" src="assets/js/site.js"></script>
 </body>
 </html>

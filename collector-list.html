@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Collector List — Rain</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html" class="active">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+  <section class="section">
+    <div class="container" style="max-width:560px;">
+      <span class="eyebrow">Early Access</span>
+      <h1 style="margin-bottom:1rem;">Join the Collector List</h1>
+      <p style="margin-bottom:2rem;">No spam, no payment required. First word on new drops, limited releases, and the occasional piece that never makes it to the public archive.</p>
+      <form class="form" id="collector-form">
+        <div>
+          <label for="cl-name">Name</label>
+          <input id="cl-name" name="name" required />
+        </div>
+        <div>
+          <label for="cl-email">Email</label>
+          <input id="cl-email" type="email" name="email" required />
+        </div>
+        <div>
+          <label for="cl-interest">What are you after? <span style="text-transform:none; letter-spacing:0;">(optional)</span></label>
+          <textarea id="cl-interest" name="interest" placeholder="Substrate, theme, budget, the wall you're trying to fill..."></textarea>
+        </div>
+        <button class="btn btn--accent" type="submit">Join the Collector List</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
+  </div>
+</div></footer>
+<script type="module">
+  import { wireCollectorForm } from './assets/js/collector.js';
+  wireCollectorForm(document.getElementById('collector-form'));
+</script>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

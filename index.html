@@ -1,269 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ajay's Art — Classes, Workshops &amp; Original Artwork</title>
-  <meta name="description" content="Ajay's Art offers painting classes, workshops, retreats and original artworks. Join us and discover your creative voice." />
-  <link rel="stylesheet" href="assets/css/styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rain — A Lifetime of Art, Finally Made Collectible</title>
+<meta name="description" content="Rain's archive of original fine art photography, now available as luxury wood and metal prints for collectors. Cape Town. Archive dating to 2008." />
+<link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
 
-<!-- Navigation -->
-<nav class="site-nav">
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">Ajay's <span>Art</span></a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="classes.html">Classes</a></li>
-      <li><a href="workshops.html">Workshops</a></li>
-      <li><a href="retreats.html">Retreats</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li><a href="portal.html">Portal</a></li>
-      <li><a href="admin.html">Admin</a></li>
-    </ul>
-    <button class="nav-cart-btn" id="cart-toggle" aria-label="Open cart">
-      🛒 <span id="cart-badge"></span>
-    </button>
-  </div>
-</nav>
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
 
-<!-- Cart Drawer -->
-<div id="cart-overlay" class="cart-overlay"></div>
-<div id="cart-drawer" class="cart-drawer">
-  <div class="cart-drawer__header">
-    <strong>Your Cart</strong>
-    <button id="cart-close" class="modal__close">&times;</button>
-  </div>
-  <div class="cart-drawer__body" id="cart-items"><p class="muted">Your cart is empty.</p></div>
-  <div class="cart-drawer__footer">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
-      <span>Total</span><strong id="cart-total">$0.00</strong>
+<main>
+  <section class="hero">
+    <div class="hero__media"><img src="assets/img/placeholder-art-2.jpg" alt="Fine art photograph from Rain's archive" /></div>
+    <div class="container hero__content">
+      <span class="eyebrow">The Rain Archive — Volume One</span>
+      <h1>A lifetime of art, finally made collectible.</h1>
+      <p class="hero__sub">Rain's archive of original work is now available as luxury fine art prints for collectors, beautiful weirdos, and people who believe walls should have opinions.</p>
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="archive.html">View the Collection</a>
+        <a class="btn btn--ghost" href="about.html">Enter the Archive</a>
+      </div>
     </div>
-    <a href="shop.html#checkout" class="btn btn--accent" style="width:100%">Proceed to Checkout</a>
-  </div>
-</div>
-<div id="cart-notice"></div>
+  </section>
 
-<!-- Hero -->
-<section class="hero">
-  <div class="container">
-    <p class="hero__eyebrow">Welcome to</p>
-    <h1 class="hero__title">Ajay's <span>Art</span></h1>
-    <p class="hero__subtitle">Painting classes, creative workshops, artist retreats, and original artworks — all in one place.</p>
-    <div class="hero__cta">
-      <a href="classes.html" class="btn btn--accent">View Classes</a>
-      <a href="register.html" class="btn btn--ghost" style="color:white;border-color:rgba(255,255,255,.4)">Register Now</a>
-      <a href="shop.html" class="btn btn--ghost" style="color:white;border-color:rgba(255,255,255,.4)">Art Shop</a>
+  <section class="section">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">The Premise</span>
+        <h2>Beauty in the mundane, depending on how you look at it.</h2>
+        <p>Professional since 2012, shooting since 2008. Trained in fine art photography at Ruth Prowse. This is the first time any of it has left the archive — washing lines, petrol stations, plastic chairs facing the wrong way. Ordinary, until you stand in front of it.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- About -->
-<section class="section">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__header section__header--center">
+        <span class="eyebrow">Featured Works</span>
+        <h2>Three from the first drop</h2>
+      </div>
+      <div class="grid grid--3" id="featured-grid"></div>
+      <div style="text-align:center; margin-top:3rem;">
+        <a class="btn btn--ghost" href="featured-works.html">See All Featured Works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
       <div>
-        <p class="hero__eyebrow" style="color:var(--accent)">About Ajay</p>
-        <h2>Art is for Everyone</h2>
-        <p>Ajay is a professional artist and educator with over 15 years of experience teaching painting, drawing, and mixed media. With a warm, encouraging approach, Ajay creates a space where beginners and experienced artists alike can flourish.</p>
-        <p>Classes are kept small so every student gets real attention and guidance. Whether you are picking up a brush for the first time or deepening an existing practice, you will find your place here.</p>
-        <a href="classes.html" class="btn btn--accent" style="margin-top:.75rem">Explore Classes</a>
+        <span class="eyebrow">Collector Prints</span>
+        <h2>Wood. Metal. Your wall, your call.</h2>
+        <p>Every print is made to order on either warm, tactile wood — for the work that needs softness — or premium, gallery-forward metal, for anything bold, high-contrast or graphic. Three tiers, from accessible to bespoke. Limited editions are signed, numbered, and come with a certificate of authenticity.</p>
+        <a class="btn btn--accent" href="collector-prints.html" style="margin-top:1rem;">Explore Print Options</a>
       </div>
-      <div style="aspect-ratio:1;background:linear-gradient(135deg,#e8ddd4,#c4a891);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,.5)">🎨</div>
+      <img src="assets/img/placeholder-art-3.jpg" alt="Metal fine art print detail" />
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Featured Classes -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section__header">
-      <h2>Current Classes</h2>
-      <p>Small groups, big learning. Choose the class that suits you.</p>
+  <section class="section section--alt">
+    <div class="container" style="text-align:center; max-width:680px;">
+      <span class="eyebrow">Collector List</span>
+      <h2>First word on new drops</h2>
+      <p>No spam, no PayFast required — just the archive opening up to you before anyone else hears about it.</p>
+      <a class="btn btn--accent" href="collector-list.html" style="margin-top:1.5rem;">Join the Collector List</a>
     </div>
-    <div class="grid grid--2" id="home-classes-grid">
-      <!-- Populated by JS -->
-    </div>
-    <div style="text-align:center;margin-top:2rem">
-      <a href="classes.html" class="btn btn--ghost">See All Classes</a>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- Featured Workshops -->
-<section class="section">
-  <div class="container">
-    <div class="section__header">
-      <h2>Upcoming Workshops</h2>
-      <p>One-day intensives to deepen your skills and ignite creativity.</p>
+<footer class="site-footer"><div class="container">
+  <div class="footer-grid">
+    <div>
+      <h4>Rain</h4>
+      <p>A lifetime of art, finally made collectible. Fine art photography from Cape Town, archive dating to 2008.</p>
     </div>
-    <div class="grid grid--3" id="home-workshops-grid">
-      <!-- Populated by JS -->
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="archive.html">The Archive</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="collector-prints.html">Collector Prints</a></li>
+        <li><a href="private-releases.html">Private Releases</a></li>
+      </ul>
     </div>
-    <div style="text-align:center;margin-top:2rem">
-      <a href="workshops.html" class="btn btn--ghost">All Workshops</a>
-    </div>
-  </div>
-</section>
-
-<!-- Featured Products -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section__header">
-      <h2>From the Studio</h2>
-      <p>Original paintings, prints, and art supplies — available now.</p>
-    </div>
-    <div class="grid grid--3" id="home-products-grid">
-      <!-- Populated by JS -->
-    </div>
-    <div style="text-align:center;margin-top:2rem">
-      <a href="shop.html" class="btn btn--ghost">Visit the Shop</a>
+    <div>
+      <h4>Collect</h4>
+      <ul>
+        <li><a href="collector-list.html">Join the Collector List</a></li>
+        <li><a href="contact.html">Commissions &amp; Enquiries</a></li>
+      </ul>
     </div>
   </div>
-</section>
-
-<!-- Testimonials -->
-<section class="section">
-  <div class="container">
-    <div class="section__header">
-      <h2>What Students Say</h2>
-    </div>
-    <div class="grid grid--3" id="testimonials-grid">
-      <!-- Populated by JS -->
-    </div>
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
   </div>
-</section>
-
-<!-- Contact CTA -->
-<section class="section section--alt">
-  <div class="container" style="text-align:center">
-    <h2>Ready to Begin?</h2>
-    <p style="color:var(--muted);max-width:480px;margin:.75rem auto 1.5rem">Register for a class, book a workshop, or send us a message — we would love to hear from you.</p>
-    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
-      <a href="register.html" class="btn btn--accent">Register Now</a>
-      <a href="contact.html" class="btn btn--ghost">Contact Us</a>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <h4>Ajay's Art</h4>
-        <p>Creative classes, workshops, retreats, and original artwork.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Quick Links</h4>
-        <a href="classes.html">Classes</a>
-        <a href="workshops.html">Workshops</a>
-        <a href="retreats.html">Retreats</a>
-        <a href="shop.html">Shop</a>
-        <a href="gallery.html">Gallery</a>
-      </div>
-      <div class="footer-col">
-        <h4>Information</h4>
-        <a href="register.html">Register</a>
-        <a href="portal.html">Student Portal</a>
-        <a href="contact.html">Contact</a>
-        <a href="admin.html">Admin</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <p>📧 hello@ajaysart.com.au</p>
-        <p>📞 (07) 0000 0000</p>
-        <p>📍 Brisbane, QLD, Australia</p>
-        <div style="margin-top:.75rem;display:flex;gap:.75rem">
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="Facebook">Facebook</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2025 Ajay's Art. All rights reserved.</p>
-    </div>
-  </div>
-</footer>
+</div></footer>
 
 <script type="module">
-  import { CLASSES, WORKSHOPS, TESTIMONIALS, FALLBACK_PRODUCTS } from './assets/js/data.js';
-  import { renderCartBadge } from './assets/js/shop.js';
-
-  // Nav toggle
-  document.getElementById('nav-toggle').addEventListener('click', () => {
-    document.getElementById('nav-links').classList.toggle('open');
-  });
-
-  // Cart toggle (lightweight — no full shop needed on home page)
-  renderCartBadge();
-  const cartDrawer = document.getElementById('cart-drawer');
-  const cartOverlay = document.getElementById('cart-overlay');
-  document.getElementById('cart-toggle').addEventListener('click', () => { cartDrawer.classList.add('open'); cartOverlay.style.display = 'block'; });
-  document.getElementById('cart-close').addEventListener('click', () => { cartDrawer.classList.remove('open'); cartOverlay.style.display = 'none'; });
-  cartOverlay.addEventListener('click', () => { cartDrawer.classList.remove('open'); cartOverlay.style.display = 'none'; });
-
-  // Render featured classes (first 4)
-  const classesGrid = document.getElementById('home-classes-grid');
-  classesGrid.innerHTML = CLASSES.slice(0, 4).map(c => `
-    <div class="card class-card">
-      <span class="class-card__level">${c.level}</span>
-      <h3 class="card__title">${c.title}</h3>
-      <p style="color:var(--muted);font-size:.9rem;flex:1">${c.description}</p>
-      <p class="class-card__schedule">📅 ${c.schedule}</p>
-      <p class="class-card__schedule">⏱ ${c.duration}</p>
-      <div class="class-card__footer">
-        <span class="card__price">$${c.price}</span>
-        <a href="register.html" class="btn btn--accent btn--sm">Register</a>
-      </div>
-    </div>
-  `).join('');
-
-  // Render featured workshops (first 3)
-  const workshopsGrid = document.getElementById('home-workshops-grid');
-  workshopsGrid.innerHTML = WORKSHOPS.slice(0, 3).map(w => `
-    <div class="event-card">
-      <div class="event-card__date">📅 ${w.date}</div>
-      <h3>${w.title}</h3>
-      <p style="color:var(--muted);font-size:.9rem;flex:1">${w.description}</p>
-      <div class="event-card__footer">
-        <span class="card__price">$${w.price}</span>
-        <a href="workshops.html" class="btn btn--accent btn--sm">Enquire</a>
-      </div>
-    </div>
-  `).join('');
-
-  // Render featured products (first 3)
-  const productsGrid = document.getElementById('home-products-grid');
-  productsGrid.innerHTML = FALLBACK_PRODUCTS.slice(0, 3).map(p => `
-    <div class="product-card">
-      <div class="product-card__img placeholder-img" style="min-height:180px">🖼</div>
-      <div class="product-card__body">
-        <span class="product-card__cat">${p.category}</span>
-        <h3 class="product-card__title">${p.title}</h3>
-        <p class="product-card__desc">${p.description}</p>
-        <div class="product-card__footer">
-          <strong class="product-card__price">$${p.price.toFixed(2)}</strong>
-          <a href="shop.html" class="btn btn--accent btn--sm">Shop</a>
-        </div>
-      </div>
-    </div>
-  `).join('');
-
-  // Testimonials
-  const tGrid = document.getElementById('testimonials-grid');
-  tGrid.innerHTML = TESTIMONIALS.map(t => `
-    <div class="testimonial">
-      <blockquote>"${t.text}"</blockquote>
-      <cite>— ${t.name}</cite>
-    </div>
-  `).join('');
+  import { renderFeatured } from './assets/js/gallery.js';
+  renderFeatured('featured-grid', 3);
 </script>
+<script type="module" src="assets/js/site.js"></script>
 </body>
 </html>

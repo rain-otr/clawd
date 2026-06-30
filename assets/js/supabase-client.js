@@ -1,4 +1,4 @@
-// Ajay's Art - Supabase Client
+// Rain - Supabase Client
 // Initialises Supabase if credentials are configured, otherwise falls back to localStorage demo mode.
 
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';

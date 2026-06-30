@@ -1,152 +1,215 @@
-// Ajay's Art - Static fallback data
-// Used when Supabase is not configured or for demo/preview purposes.
+// Rain — Static fallback data, used when Supabase is not configured.
+// TODO confirm with Rain: the 12 launch artworks below are PLACEHOLDER titles/stories/images.
+// Swap image_url for real archive scans and replace story copy before launch.
 
-export const FALLBACK_PRODUCTS = [
-  {
-    id: 'p1',
-    title: 'Sunset in Ochre',
-    description: 'Original acrylic on canvas. Warm tones capturing a golden hour landscape.',
-    price: 450,
-    category: 'Original Paintings',
-    image_url: 'assets/img/placeholder-art-1.jpg',
-    status: 'active',
-  },
-  {
-    id: 'p2',
-    title: 'Blue Reverie',
-    description: 'Watercolour study on archival paper. Limited edition print available.',
-    price: 180,
-    category: 'Prints',
-    image_url: 'assets/img/placeholder-art-2.jpg',
-    status: 'active',
-  },
-  {
-    id: 'p3',
-    title: 'The Still Garden',
-    description: 'Ink and wash on watercolour paper. Framed, ready to hang.',
-    price: 320,
-    category: 'Original Paintings',
-    image_url: 'assets/img/placeholder-art-3.jpg',
-    status: 'active',
-  },
-  {
-    id: 'p4',
-    title: 'Terracotta Study No. 3',
-    description: 'Mixed media on board. Textured surface with earthy tones.',
-    price: 520,
-    category: 'Original Paintings',
-    image_url: 'assets/img/placeholder-art-1.jpg',
-    status: 'active',
-  },
-  {
-    id: 'p5',
-    title: 'Morning Light Print',
-    description: 'Giclée print on fine art paper. Numbered edition of 50.',
-    price: 95,
-    category: 'Prints',
-    image_url: 'assets/img/placeholder-art-2.jpg',
-    status: 'active',
-  },
-  {
-    id: 'p6',
-    title: 'Beginner Watercolour Kit',
-    description: 'Curated set of paints, brushes, and paper for beginners. As used in class.',
-    price: 65,
-    category: 'Art Supplies',
-    image_url: 'assets/img/placeholder-art-3.jpg',
-    status: 'active',
-  },
+export const DROP_NAME = "The Rain Archive: Volume One"; // TODO confirm drop name with Rain
+
+export const WOOD_PRICING = [
+  { size: "A4", price: 1450 },
+  { size: "A3", price: 2200 },
+  { size: "A2", price: 3600 },
+  { size: "A1", price: 5800 },
+  { size: "A0", price: 9500 },
 ];
 
-export const CLASSES = [
-  {
-    title: 'Watercolour Foundations',
-    description: 'Learn the fundamentals of watercolour: colour mixing, wet-on-wet, and composition basics.',
-    schedule: 'Tuesday & Thursday, 10am – 12pm',
-    duration: '8 weeks',
-    price: 320,
-    level: 'Beginner',
-    spots: 8,
-  },
-  {
-    title: 'Acrylic Painting',
-    description: 'Explore acrylics from basic techniques to layering, texture, and bold expression.',
-    schedule: 'Wednesday, 6pm – 8:30pm',
-    duration: '8 weeks',
-    price: 320,
-    level: 'All Levels',
-    spots: 10,
-  },
-  {
-    title: 'Drawing & Sketching',
-    description: 'Build confident drawing skills — line, tone, perspective, and observational drawing.',
-    schedule: 'Saturday, 9am – 11:30am',
-    duration: '6 weeks',
-    price: 240,
-    level: 'Beginner to Intermediate',
-    spots: 12,
-  },
-  {
-    title: 'Kids Creative Art',
-    description: 'Fun, structured art classes for children aged 6–12. Mixed media and imaginative projects.',
-    schedule: 'Saturday, 1pm – 2:30pm',
-    duration: 'Term-based (10 weeks)',
-    price: 280,
-    level: 'Children (6–12)',
-    spots: 8,
-  },
+export const METAL_PRICING = [
+  { size: "A4", price: 1650 },
+  { size: "A3", price: 2450 },
+  { size: "A2", price: 4200 },
+  { size: "A1", price: 6800 },
+  { size: "A0", price: 12500 },
 ];
 
-export const WORKSHOPS = [
-  {
-    title: 'Portrait in Watercolour',
-    date: 'Saturday 19 July 2025',
-    time: '10am – 4pm',
-    price: 120,
-    description: 'A full-day workshop exploring portraiture in watercolour. All materials provided.',
-    spots: 8,
-  },
-  {
-    title: 'Botanical Illustration',
-    date: 'Sunday 3 August 2025',
-    time: '10am – 2pm',
-    price: 95,
-    description: 'Learn to capture the detail and delicacy of botanical subjects with pen and watercolour.',
-    spots: 10,
-  },
-  {
-    title: 'Landscape in Acrylics',
-    date: 'Saturday 23 August 2025',
-    time: '9am – 3pm',
-    price: 110,
-    description: 'Paint an expressive landscape using palette knives and brushwork. Beginner friendly.',
-    spots: 10,
-  },
-];
+function editionsFor(substrates, tier) {
+  const out = [];
+  const sizes = tier === "open"
+    ? ["A4", "A3", "A2"]
+    : tier === "limited"
+    ? ["A3", "A2", "A1"]
+    : ["A1", "A0"];
+  substrates.forEach((sub) => {
+    const table = sub === "wood" ? WOOD_PRICING : METAL_PRICING;
+    sizes.forEach((sz) => {
+      const row = table.find((r) => r.size === sz);
+      if (row) out.push({ substrate: sub, size: sz, price: row.price });
+    });
+  });
+  return out;
+}
 
-export const TESTIMONIALS = [
+// tier: open | limited | collector
+export const FALLBACK_ARTWORKS = [
   {
-    name: 'Sarah M.',
-    text: 'Ajay is a wonderful teacher — patient, encouraging, and genuinely talented. I went from complete beginner to finishing pieces I am proud of in just one term.',
+    id: "rain-01",
+    title: "Washing Line, Woodstock",
+    year: 2014,
+    tier: "open",
+    medium_tags: ["street", "documentary"],
+    theme_tags: ["the mundane", "domestic"],
+    story: "Someone's Tuesday, pinned up between two buildings. I shot it because nobody else would have stopped.",
+    image_url: "assets/img/placeholder-art-1.jpg",
+    substrates: ["wood"],
+    edition_size: null,
+    remaining: null,
   },
   {
-    name: 'Tom K.',
-    text: 'The watercolour workshop was one of the best days I have had in years. Small group, beautiful studio, and real skill shared. Highly recommend.',
+    id: "rain-02",
+    title: "Petrol Station, 2am",
+    year: 2016,
+    tier: "open",
+    medium_tags: ["night", "urban"],
+    theme_tags: ["the mundane", "solitude"],
+    story: "Fluorescent light does something to a face that flattering light never could. I wanted that honesty.",
+    image_url: "assets/img/placeholder-art-2.jpg",
+    substrates: ["metal"],
+    edition_size: null,
+    remaining: null,
   },
   {
-    name: 'Priya R.',
-    text: 'My daughter has been attending the kids class for two terms. She absolutely loves it and her confidence has grown so much. Thank you Ajay!',
+    id: "rain-03",
+    title: "Plastic Chairs, Sea Point",
+    year: 2012,
+    tier: "open",
+    medium_tags: ["still life", "coastal"],
+    theme_tags: ["the mundane", "perspective"],
+    story: "Four chairs facing the wrong way. Most people would call that a mistake. I call it the whole point.",
+    image_url: "assets/img/placeholder-art-3.jpg",
+    substrates: ["wood", "metal"],
+    edition_size: null,
+    remaining: null,
   },
-];
+  {
+    id: "rain-04",
+    title: "Corner Shop, First Light",
+    year: 2018,
+    tier: "open",
+    medium_tags: ["street", "documentary"],
+    theme_tags: ["the mundane", "ritual"],
+    story: "Before the city decides what kind of day it's going to have.",
+    image_url: "assets/img/placeholder-art-1.jpg",
+    substrates: ["wood"],
+    edition_size: null,
+    remaining: null,
+  },
+  {
+    id: "rain-05",
+    title: "Power Lines Over Maitland",
+    year: 2015,
+    tier: "open",
+    medium_tags: ["urban", "graphic"],
+    theme_tags: ["the mundane", "geometry"],
+    story: "Ugly, until you stand under it long enough.",
+    image_url: "assets/img/placeholder-art-2.jpg",
+    substrates: ["metal"],
+    edition_size: null,
+    remaining: null,
+  },
+  {
+    id: "rain-06",
+    title: "Bathwater, Still Warm",
+    year: 2019,
+    tier: "open",
+    medium_tags: ["interior", "still life"],
+    theme_tags: ["the mundane", "domestic", "tenderness"],
+    story: "The most private rooms make the most honest pictures.",
+    image_url: "assets/img/placeholder-art-3.jpg",
+    substrates: ["wood"],
+    edition_size: null,
+    remaining: null,
+  },
+  {
+    id: "rain-07",
+    title: "Taxi Rank, Golden Hour",
+    year: 2013,
+    tier: "limited",
+    medium_tags: ["street", "documentary"],
+    theme_tags: ["perspective", "movement"],
+    story: "Everyone's commute, lit like it mattered. It did.",
+    image_url: "assets/img/placeholder-art-1.jpg",
+    substrates: ["wood", "metal"],
+    edition_size: 25, // TODO confirm with Rain: 25 vs 50 for Limited tier
+    remaining: 19,
+  },
+  {
+    id: "rain-08",
+    title: "Dog Asleep on Concrete",
+    year: 2017,
+    tier: "limited",
+    medium_tags: ["portrait", "documentary"],
+    theme_tags: ["tenderness", "the mundane"],
+    story: "Total surrender. I've never managed it myself, in front of a camera or otherwise.",
+    image_url: "assets/img/placeholder-art-2.jpg",
+    substrates: ["wood"],
+    edition_size: 25,
+    remaining: 22,
+  },
+  {
+    id: "rain-09",
+    title: "Highway Overpass, Two Figures",
+    year: 2020,
+    tier: "limited",
+    medium_tags: ["urban", "graphic"],
+    theme_tags: ["scale", "solitude"],
+    story: "Bold enough to print large. Quiet enough to live with for thirty years.",
+    image_url: "assets/img/placeholder-art-3.jpg",
+    substrates: ["metal"],
+    edition_size: 25,
+    remaining: 25,
+  },
+  {
+    id: "rain-10",
+    title: "Laundromat, Closing Time",
+    year: 2011,
+    tier: "limited",
+    medium_tags: ["interior", "documentary"],
+    theme_tags: ["the mundane", "ritual"],
+    story: "From the first roll of film I ever took seriously. Still the one I'd defend hardest.",
+    image_url: "assets/img/placeholder-art-1.jpg",
+    substrates: ["wood", "metal"],
+    edition_size: 25,
+    remaining: 14,
+  },
+  {
+    id: "rain-11",
+    title: "Atlantic, Unedited",
+    year: 2021,
+    tier: "collector",
+    medium_tags: ["landscape", "fine art"],
+    theme_tags: ["scale", "audacity"],
+    story: "The piece I almost didn't release. Print it big or don't print it at all.",
+    image_url: "assets/img/placeholder-art-2.jpg",
+    substrates: ["metal"],
+    edition_size: 10,
+    remaining: 10,
+  },
+  {
+    id: "rain-12",
+    title: "Self-Portrait, Refused",
+    year: 2022,
+    tier: "collector",
+    medium_tags: ["portrait", "fine art"],
+    theme_tags: ["audacity", "tenderness"],
+    story: "Eleven years of pointing the camera at everyone else. This is the one I finally let through.",
+    image_url: "assets/img/placeholder-art-3.jpg",
+    substrates: ["wood", "metal"],
+    edition_size: 10,
+    remaining: 7,
+  },
+].map((a) => ({
+  ...a,
+  editions: a.tier === "collector" ? [] : editionsFor(a.substrates, a.tier),
+}));
 
-export const GALLERY_IMAGES = [
-  { src: 'assets/img/placeholder-art-1.jpg', title: 'Sunset in Ochre', medium: 'Acrylic on canvas' },
-  { src: 'assets/img/placeholder-art-2.jpg', title: 'Blue Reverie', medium: 'Watercolour on paper' },
-  { src: 'assets/img/placeholder-art-3.jpg', title: 'The Still Garden', medium: 'Ink and wash' },
-  { src: 'assets/img/placeholder-art-1.jpg', title: 'Terracotta Study', medium: 'Mixed media' },
-  { src: 'assets/img/placeholder-art-2.jpg', title: 'Morning Light', medium: 'Watercolour' },
-  { src: 'assets/img/placeholder-art-3.jpg', title: 'River Study', medium: 'Ink on paper' },
-  { src: 'assets/img/placeholder-art-1.jpg', title: 'Golden Field', medium: 'Acrylic on board' },
-  { src: 'assets/img/placeholder-art-2.jpg', title: 'Urban Sketch', medium: 'Pen and wash' },
-  { src: 'assets/img/placeholder-art-3.jpg', title: 'Still Life', medium: 'Oil on canvas' },
-];
+export const TIER_LABELS = {
+  open: "The Archive Print",
+  limited: "The Collector Print",
+  collector: "The Private Release",
+};
+
+export const TIER_DESCRIPTIONS = {
+  open: "Open edition. Accessible, unsigned, printed to order on wood.",
+  limited: "Limited edition of 25, signed and numbered, with a certificate of authenticity.",
+  collector: "Rare, large-format, bespoke. Signed, premium packaging, enquiry-only.",
+};
+
+export const TESTIMONIAL_NOTE = "TODO: add collector testimonials once the first drop has shipped.";

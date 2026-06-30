@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artwork — Rain</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+  <section class="section--tight">
+    <div class="container split" id="artwork-root">
+      <p>Loading…</p>
+    </div>
+  </section>
+
+  <section class="section--tight section--alt" id="checkout-section" style="display:none;">
+    <div class="container" style="max-width:560px;">
+      <span class="eyebrow">Acquire This Piece</span>
+      <h2 id="checkout-heading" style="margin-bottom:1.5rem;">Choose your print</h2>
+      <form class="form" id="checkout-form">
+        <div>
+          <label for="substrate">Substrate</label>
+          <select id="substrate" name="substrate" required></select>
+        </div>
+        <div>
+          <label for="size">Size</label>
+          <select id="size" name="size" required></select>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required />
+          </div>
+        </div>
+        <button class="btn btn--accent" type="submit">Proceed to Payment — <span id="checkout-price"></span></button>
+        <p class="note">Direct checkout via PayFast. Limited editions are signed, numbered, and shipped with a certificate of authenticity.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section--tight section--alt" id="enquiry-section" style="display:none;">
+    <div class="container" style="max-width:560px;">
+      <span class="eyebrow">Private Release</span>
+      <h2 style="margin-bottom:1rem;">This piece is enquiry-only</h2>
+      <p style="margin-bottom:1.5rem;">Collector Edition pieces are bespoke — large format, rare, premium packaging, signed. Tell us about the space it's going into and we'll quote from there.</p>
+      <a class="btn btn--accent" href="contact.html">Enquire About This Piece</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span><a href="contact.html">Commissions &amp; Enquiries</a></span>
+  </div>
+</div></footer>
+
+<script type="module">
+  import { getArtworkById } from './assets/js/gallery.js';
+  import { TIER_LABELS, TIER_DESCRIPTIONS } from './assets/js/data.js';
+  import { startCheckout } from './assets/js/payfast.js';
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const root = document.getElementById('artwork-root');
+
+  function renderEditionOptions(artwork) {
+    const substrateEl = document.getElementById('substrate');
+    const sizeEl = document.getElementById('size');
+    const priceEl = document.getElementById('checkout-price');
+    const substrates = [...new Set(artwork.editions.map(e => e.substrate))];
+    substrateEl.innerHTML = substrates.map(s => `<option value="${s}">${s[0].toUpperCase()+s.slice(1)}</option>`).join('');
+
+    function refreshSizes() {
+      const sub = substrateEl.value;
+      const sizes = artwork.editions.filter(e => e.substrate === sub);
+      sizeEl.innerHTML = sizes.map(e => `<option value="${e.size}" data-price="${e.price}">${e.size} — R${Number(e.price).toLocaleString('en-ZA')}</option>`).join('');
+      refreshPrice();
+    }
+    function refreshPrice() {
+      const opt = sizeEl.options[sizeEl.selectedIndex];
+      priceEl.textContent = opt ? `R${Number(opt.dataset.price).toLocaleString('en-ZA')}` : '';
+    }
+    substrateEl.addEventListener('change', refreshSizes);
+    sizeEl.addEventListener('change', refreshPrice);
+    refreshSizes();
+  }
+
+  (async () => {
+    const artwork = await getArtworkById(id);
+    if (!artwork) {
+      root.innerHTML = '<p>Artwork not found. <a href="archive.html">Back to the Archive</a></p>';
+      return;
+    }
+    document.title = `${artwork.title} — Rain`;
+    root.innerHTML = `
+      <img src="${artwork.image_url}" alt="${artwork.title}" />
+      <div>
+        <span class="eyebrow">${TIER_LABELS[artwork.tier]} · ${artwork.year || ''}</span>
+        <h1 style="margin-bottom:1rem;">${artwork.title}</h1>
+        <p style="margin-bottom:1.5rem;">${artwork.story || ''}</p>
+        <p class="note">${TIER_DESCRIPTIONS[artwork.tier]}</p>
+        ${artwork.tier === 'limited' && artwork.edition_size ? `<p class="note" style="margin-top:.5rem;">Edition of ${artwork.edition_size} — ${artwork.remaining ?? artwork.edition_size} remaining.</p>` : ''}
+      </div>
+    `;
+
+    if (artwork.tier === 'collector' || !artwork.editions || artwork.editions.length === 0) {
+      document.getElementById('enquiry-section').style.display = 'block';
+    } else {
+      document.getElementById('checkout-section').style.display = 'block';
+      document.getElementById('checkout-heading').textContent = `Choose your print of "${artwork.title}"`;
+      renderEditionOptions(artwork);
+
+      document.getElementById('checkout-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const substrate = fd.get('substrate');
+        const size = fd.get('size');
+        const edition = artwork.editions.find(ed => ed.substrate === substrate && ed.size === size);
+        await startCheckout({
+          artwork,
+          edition,
+          buyer: { name: fd.get('name'), email: fd.get('email') },
+        });
+      });
+    }
+  })();
+</script>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

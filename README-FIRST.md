@@ -1,4 +1,4 @@
-# Ajay's Art — README FIRST
+# Rain — README FIRST
 
 Welcome! Read this before you do anything else.
 
@@ -6,177 +6,80 @@ Welcome! Read this before you do anything else.
 
 ## What Was Built
 
-A complete, production-ready static website for Ajay's Art. No WordPress. No build step required.
+A luxury fine art photography site for Rain — static HTML, no build step, Supabase-backed.
 
-**Pages:** Home, Classes, Workshops, Retreats, Shop (with cart), Gallery (with lightbox), Contact, Student Portal, Admin Dashboard, 404.
+**Pages:** Home, The Archive (filterable grid), Artwork detail (PayFast checkout or enquiry), About, Collector Prints, Featured Works, Private Releases, Collector List (email capture), Contact/Commissions, Admin, 404.
 
-**Backend:** Supabase (PostgreSQL) for all data. Falls back to localStorage for demo/preview use when Supabase is not connected.
+**Backend:** Supabase (PostgreSQL) — `artworks`, `editions`, `orders`, `collector_signups`, `form_submissions`. Falls back to static demo data (`assets/js/data.js`) when Supabase isn't connected, so the site is fully browsable before the database is wired up.
+
+**Payments:** PayFast for direct checkout on the Open Edition / Limited Edition tiers. The Collector Edition tier (Private Release) always routes to the enquiry form — never direct checkout.
 
 ---
 
 ## 1. Preview Locally
 
-Open the project in VS Code and use the **Live Server** extension, OR run:
-
 ```bash
 npx serve .
 ```
 
-Then open `http://localhost:3000` in your browser.
-
-> Everything works in demo mode without Supabase. Forms save to localStorage. Admin reads from localStorage.
+Then open `http://localhost:3000`. Everything works in demo mode without Supabase — the 12-piece launch drop is hardcoded in `assets/js/data.js` as placeholder content.
 
 ---
 
 ## 2. Deploy to Netlify
 
-### Option A — Drag and Drop
-1. Go to [app.netlify.com](https://app.netlify.com)
-2. Drag the entire project folder onto the Netlify drop zone
-3. Done — your site is live
-
-### Option B — GitHub
-1. Push this project to a GitHub repository
-2. In Netlify: **Add new site → Import from Git**
-3. Select your repo
-4. Build command: *(leave blank)*
-5. Publish directory: `.`
-6. Click **Deploy**
+1. Push this project to GitHub
+2. Netlify → **Add new site → Import from Git**
+3. Build command: *(leave blank)*. Publish directory: `.`
+4. Deploy
 
 ---
 
 ## 3. Set Up Supabase
 
-1. Go to [supabase.com](https://supabase.com) and sign in
-2. Click **New Project**
-3. Choose a name (e.g. `ajays-art`) and a strong database password
-4. Select a region close to you (e.g. Sydney)
-5. Wait ~2 minutes for the project to start
+1. [supabase.com](https://supabase.com) → New Project
+2. Settings → API → copy **Project URL** and **anon public** key
+3. Paste both into `assets/js/config.js`
+4. SQL Editor → paste the entire contents of `supabase-schema.sql` → Run
+
+This creates `artworks`, `editions`, `orders`, `collector_signups`, `form_submissions`.
 
 ---
 
-## 4. Paste Your Supabase Credentials
+## 4. Set Up PayFast
 
-1. In Supabase: go to **Settings → API**
-2. Copy the **Project URL** and the **anon public** key
-3. Open `assets/js/config.js` in this project:
-
-```js
-export const SUPABASE_URL = "https://xxxxxxxxxxxx.supabase.co";
-export const SUPABASE_ANON_KEY = "eyJhbGciOiJ...";
-```
-
-Replace the placeholder text with your actual values and save.
+1. Get a PayFast merchant account (sandbox first: sandbox.payfast.co.za)
+2. Paste `PAYFAST_MERCHANT_ID` / `PAYFAST_MERCHANT_KEY` into `assets/js/config.js`
+3. Keep `PAYFAST_SANDBOX = true` until you're ready to go live
+4. **Before launch:** build a `notify_url` (Netlify Function or Supabase Edge Function) to verify ITN callbacks and mark orders `paid` server-side. The current client-side flow is sandbox-safe only.
 
 ---
 
-## 5. Run the Database Schema
+## 5. Open Items to Confirm With Rain
 
-1. In Supabase: go to **SQL Editor** (left sidebar)
-2. Click **New Query**
-3. Open `supabase-schema.sql` from this project
-4. Copy the entire contents and paste into the SQL Editor
-5. Click **Run**
+These are flagged inline in the code as `TODO confirm with Rain` comments and `.todo-flag` badges in the UI — search for both before launch:
 
-This creates all 5 tables (form_submissions, students, invoices, payments, products) with indexes and RLS policies.
-
----
-
-## 6. Test That Everything Works
-
-### Submit a Registration
-1. Open `register.html`
-2. Fill in the form and submit
-3. You should see a success message
-
-### Check Admin → Forms
-1. Open `admin.html`
-2. Click the **Forms** tab
-3. You should see the registration you just submitted
-
-### Log a Student
-1. In Admin → Forms, click **Log Student** on a submission
-2. Edit the details if needed and click Save Student
-3. Go to the **Students** tab — the student should appear
-
-### Create an Invoice
-1. In Admin → Invoices, click **+ New Invoice**
-2. Fill in customer name, invoice number, add line items
-3. Totals calculate automatically — click **Create Invoice**
-
-### Edit an Invoice
-1. In the Invoices tab, click **Edit** on any invoice
-2. Change details, add/remove line items — click **Save Changes**
-
-### Record a Payment
-1. In the Invoices tab, click **Payment** on an invoice
-2. Enter the amount, date, and method — click **Record Payment**
-3. The invoice amount_paid and balance_due update automatically
-4. If fully paid, the status changes to "paid"
-
-### Check the Student Portal
-1. Open `portal.html`
-2. Enter the email address of a registered student
-3. Their details and invoices should appear
-
-### Test the Shop
-1. Open `shop.html`
-2. Click **Add to Cart** on products
-3. Open the cart drawer (🛒) — items appear
-4. Proceed to checkout and submit the form
+- **Palette** — built charcoal-primary by default. Off-white alternate is documented at the top of `assets/css/styles.css`.
+- **Drop name** — placeholder is "The Rain Archive: Volume One" (`assets/js/data.js`).
+- **Limited edition size** — placeholder is 25 (brief mentions 25 or 50).
+- **The 12 launch artworks** — titles, years, stories, and images in `assets/js/data.js` → `FALLBACK_ARTWORKS` are all placeholders. Replace with real work and real photography once supplied.
+- **Reproductions vs. digital originals** — affects certificate/product copy, flagged on `about.html`.
+- **Copy tone** — poetic vs. punchy, flagged on `about.html`.
+- **Recurring visual motifs** — none echoed in the design yet; add once Rain confirms.
 
 ---
 
-## 7. Before You Launch — Security Checklist
+## 6. Managing Inventory (Admin)
 
-> The current setup works for preview and testing. Before going live with real student data, complete these steps.
+Open `admin.html`:
+- **Artworks** — add/edit pieces, set tier (open / limited / collector), track remaining count
+- **Orders** — view PayFast checkout orders
+- **Collector List** — view email signups
+- **Enquiries** — view commission/contact submissions
 
-### Admin Authentication
-The `admin.html` page is currently open to anyone with the URL. You must protect it.
+Admin requires Supabase to be connected to save changes — without it, the page shows read-only fallback data.
 
-**Options (easiest first):**
-- Netlify password protection: In Netlify → Site settings → Access control → Enable password protection
-- Supabase Auth: Add login to `admin.html` using Supabase Auth (email/password or magic link)
-- Move admin to a separate Netlify site with access controls
-
-### Fix RLS Policies
-The current database policies allow anonymous read/write for everything (needed for preview). Before launch:
-
-1. In Supabase → SQL Editor, run:
-
-```sql
--- Remove preview policies
-drop policy "preview: anon can select students" on students;
-drop policy "preview: anon can insert students" on students;
-drop policy "preview: anon can update students" on students;
-drop policy "preview: anon can delete students" on students;
--- (repeat for invoices, payments, products)
-
--- Add proper authenticated policies
--- (replace 'authenticated' with your actual auth setup)
-create policy "authenticated users can manage students"
-  on students for all
-  to authenticated
-  using (true);
-```
-
-2. Keep only the `anon can insert form_submissions` policy — that's needed for public forms.
-
-### Replace Placeholder Content
-Before launch, update:
-- `index.html` — replace placeholder About text with real content
-- `contact.html` — replace `hello@ajaysart.com.au` and phone number
-- `footer` on each page — update contact details
-- `classes.html`, `workshops.html`, `retreats.html` — update with real dates and pricing
-- `assets/img/` — replace placeholder emoji images with real photography
-
-### Image Placeholders
-The gallery and shop currently show emoji placeholders where real images would go.
-
-To add real images:
-1. Add your `.jpg` or `.webp` files to `assets/img/`
-2. Update `assets/js/data.js` — change the `image_url` values in `FALLBACK_PRODUCTS` and `GALLERY_IMAGES`
-3. For Supabase-driven products, update the `image_url` column in the products table
+**Before launch:** `admin.html` has no authentication. Use Netlify password protection (Site settings → Access control) or add Supabase Auth before going live, and tighten the "preview" RLS policies in `supabase-schema.sql` to require an authenticated admin role.
 
 ---
 
@@ -184,44 +87,32 @@ To add real images:
 
 ```
 /
-├── index.html          ← Home page
-├── classes.html        ← Classes listing
-├── register.html       ← Registration form
-├── workshops.html      ← Workshops listing + enquiry form
-├── retreats.html       ← Retreats listing + booking form
-├── shop.html           ← Shop + cart + checkout
-├── gallery.html        ← Image gallery with lightbox
-├── contact.html        ← Contact form
-├── portal.html         ← Student self-service portal
-├── admin.html          ← Full admin dashboard
-├── 404.html            ← 404 page
-├── netlify.toml        ← Netlify config
-├── supabase-schema.sql ← Run this in Supabase SQL Editor
+├── index.html              ← Home (hero + featured + collector prints teaser + signup)
+├── archive.html            ← Full collection grid, filterable by tier
+├── artwork.html            ← Individual artwork page (?id=...) — checkout or enquiry
+├── about.html               ← Artist bio + archive story
+├── collector-prints.html    ← Wood vs metal, tiers, pricing tables
+├── featured-works.html      ← Hero pieces with story snippets
+├── private-releases.html    ← Collector Edition pieces + commission CTA
+├── collector-list.html      ← Email capture, no payment
+├── contact.html              ← Commission/enquiry form
+├── admin.html                ← Inventory + orders + signups + enquiries
+├── 404.html
+├── netlify.toml
+├── supabase-schema.sql       ← Run this in Supabase SQL Editor
 └── assets/
-    ├── css/
-    │   └── styles.css          ← All site styles
+    ├── css/styles.css        ← Design tokens + all site styles
     └── js/
-        ├── config.js           ← ⭐ PUT YOUR SUPABASE KEYS HERE
-        ├── supabase-client.js  ← Supabase connection + helpers
-        ├── data.js             ← Static fallback data
-        ├── forms.js            ← Reusable form submission handler
-        ├── shop.js             ← Cart + product rendering
-        ├── portal.js           ← Student portal lookup
-        └── admin.js            ← Full admin dashboard logic
+        ├── config.js          ← ⭐ Supabase + PayFast credentials
+        ├── supabase-client.js
+        ├── data.js             ← Placeholder drop data (12 pieces) + pricing tables
+        ├── gallery.js          ← Archive grid / artwork detail loading
+        ├── payfast.js          ← Checkout redirect (Open/Limited tiers)
+        ├── collector.js        ← Collector List signup
+        ├── forms.js            ← Generic form handler (contact/commission)
+        └── site.js             ← Nav toggle, footer year
 ```
 
 ---
 
-## Support
-
-If something is not working:
-
-1. Check the browser console (F12) for JavaScript errors
-2. Check Admin → Settings → Diagnostics → click "Test Connection"
-3. Confirm your Supabase URL and key are correct in `config.js`
-4. Confirm the schema was run successfully in Supabase SQL Editor
-5. Check that RLS policies allow the operations you are testing
-
----
-
-*Built for Ajay's Art. Clean, static, Supabase-powered.*
+*Built for Rain. Static, Supabase-powered, no WordPress.*

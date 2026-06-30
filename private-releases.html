@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Private Releases — Rain</title>
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html" class="active">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+  <section class="section--tight">
+    <div class="container">
+      <span class="eyebrow">Collector Editions</span>
+      <h1 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1rem;">Private Releases</h1>
+      <p style="max-width:640px;">A small number of pieces are held back from general sale. Large format, rare, premium packaging, signed — bespoke for the buyer who wants something nobody else will have.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="grid grid--2" id="private-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container container--narrow" style="text-align:center;">
+      <span class="eyebrow">Commissions</span>
+      <h2 style="margin-bottom:1rem;">Want something made for your space?</h2>
+      <p style="margin-bottom:1.5rem;">Custom commissions begin from R40,000. Tell us about the wall, the room, the light — and Rain will take it from there.</p>
+      <a class="btn btn--accent" href="contact.html">Start a Commission</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span>Cape Town, South Africa</span>
+  </div>
+</div></footer>
+<script type="module">
+  import { loadArtworks } from './assets/js/gallery.js';
+  (async () => {
+    const artworks = await loadArtworks();
+    const collector = artworks.filter(a => a.tier === 'collector');
+    const grid = document.getElementById('private-grid');
+    grid.innerHTML = collector.map(a => `
+      <a class="art-card fade-in" href="artwork.html?id=${a.id}">
+        <div class="art-card__img">
+          <span class="art-card__tier">The Private Release</span>
+          <img src="${a.image_url}" alt="${a.title}" loading="lazy" />
+        </div>
+        <h3 class="art-card__title">${a.title}</h3>
+        <p>${a.story || ''}</p>
+        <p class="note">Edition of ${a.edition_size} · On enquiry</p>
+      </a>
+    `).join('');
+  })();
+</script>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

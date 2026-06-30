@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Archive — Rain</title>
+<meta name="description" content="The full curated collection. Filter by Archive Print, Collector Print, and Private Release." />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<nav class="site-nav"><div class="nav-inner">
+  <a class="nav-logo" href="index.html">rain<span>.</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="archive.html" class="active">The Archive</a></li>
+    <li><a href="featured-works.html">Featured Works</a></li>
+    <li><a href="collector-prints.html">Collector Prints</a></li>
+    <li><a href="private-releases.html">Private Releases</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="collector-list.html">Collector List</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="nav-toggle"><span></span><span></span><span></span></button>
+</div></nav>
+
+<main>
+  <section class="section--tight">
+    <div class="container">
+      <span class="eyebrow">The Rain Archive — Volume One</span>
+      <h1 style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1rem;">The Archive</h1>
+      <p style="max-width:640px;">Twelve pieces, curated rather than exhaustive. Six Archive Prints, four Collector Prints, two Private Releases. Filter below.</p>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      <div class="filter-bar" id="archive-filters"></div>
+      <div class="grid grid--3" id="archive-grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> Rain. All rights reserved.</span>
+    <span><a href="contact.html">Commissions &amp; Enquiries</a></span>
+  </div>
+</div></footer>
+
+<script type="module">
+  import { renderArchiveGrid } from './assets/js/gallery.js';
+  renderArchiveGrid('archive-grid', 'archive-filters');
+</script>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>
